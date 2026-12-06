@@ -58,11 +58,24 @@ Os servos são mais da metade do custo. É neles que vale pesquisar preço com c
 | [`impressao/placas_3mf/`](impressao/placas_3mf/) | As 5 placas para mesa de 300 × 300 mm, sem configuração (qualquer fatiador). |
 | [`impressao/stl/`](impressao/stl/) | Cada peça separada, com a quantidade no nome (`canela_x2.stl`). Use para impressoras com mesa menor. |
 | [`impressao/opcional_patins/`](impressao/opcional_patins/) | Peças só da versão com patins. |
+| [`impressao/cores_RED_REDE/`](impressao/cores_RED_REDE/) | Exemplo de personalização: placas separadas por cor e logo embutido no tronco. |
 | [`docs/`](docs/) | Manual de montagem em português (com figuras) e o original em chinês. |
 | [`COMPRAS.md`](COMPRAS.md) | Lista de materiais, links e preços pagos. |
 | [`scripts/`](scripts/) | Scripts Python usados para montar as placas e o PDF. |
 
 ![Prévia das placas](impressao/previa_placas.png)
+
+## Personalize o seu
+
+Com o CFS (ou qualquer sistema multicor) dá para imprimir o pato com as suas cores e até com um logo.
+O exemplo da [RED REDE](impressao/cores_RED_REDE/) usa uma "camiseta" vermelha com o nome escrito em branco
+dos dois lados do tronco. As letras ficam embutidas na face que encosta na mesa, então saem lisas e
+o CFS só troca de cor nas 3 primeiras camadas. Cada placa tem uma cor só, para não desperdiçar filamento.
+
+![Microduck RED REDE](docs/imagens/microduck_RED_REDE.png)
+
+Os scripts em [`scripts/visual/`](scripts/visual/) geram o mockup no modelo 3D, embutem outro texto ou logo
+e montam as placas por cor.
 
 ## Andamento
 
