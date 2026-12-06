@@ -1,61 +1,95 @@
-# Microduck — minha montagem
+# Microduck no Brasil 🦆🇧🇷
 
-Montagem de uma **réplica do Microduck**, o pato bípede da Pollen Robotics. Esta versão usa servos
-**Feetech HD-1910** e uma **Radxa ZERO 3W**. As peças são impressas numa **Creality K1 Max**.
+Guia para montar o **Microduck**, o pato bípede da Pollen Robotics, gastando pouco e comprando tudo daqui do Brasil.
 
-Este repositório guarda os arquivos que preparei para a montagem:
+O Microduck oficial custa US$ 399 e, por enquanto, só é vendido na América do Norte e na Europa. Este repositório segue
+a **réplica aberta com servos Feetech HD-1910** e reúne o que um brasileiro precisa para montar:
+
+- o que comprar, onde e quanto custou de verdade (com frete e imposto);
+- os arquivos de impressão já ajustados para impressoras comuns por aqui;
+- o manual de montagem traduzido para o português;
+- onde dá para economizar.
+
+> Esta é uma **réplica feita por terceiros**, não o projeto oficial. Não tem ligação com a Pollen Robotics
+> nem é endossada por ela. Microduck é um produto comercial da Pollen Robotics.
+
+## Quanto custa
+
+Valores pagos em dezembro de 2026, no AliExpress, **já com frete e imposto**. Os preços mudam; veja os links e os
+detalhes em [`COMPRAS.md`](COMPRAS.md).
+
+| Parte | Custo aproximado |
+|---|---|
+| 15 servos Feetech HD-1910 (~R$ 120 cada) | R$ 1.790 |
+| Radxa ZERO 3W + HAT + conector + IMU + hub | R$ 950 |
+| Bateria, microSD, dissipador | R$ 205 |
+| Parafusos, trava-rosca, filamento (PLA + TPU) | R$ 165 |
+| **Total para o pato andar** | **≈ R$ 3.100** |
+| Opcionais: câmera e cabos, sensor ToF, peças de alumínio, controle | + R$ 685 |
+
+Os servos são mais da metade do custo. É neles que vale pesquisar preço com calma.
+
+## Onde economizar
+
+- **Peças de alumínio (≈ R$ 256):** são opcionais. A [`placa4`](impressao/placas_3mf/) imprime as mesmas peças em PLA,
+  em poucos minutos.
+- **Controle (≈ R$ 96):** um controle genérico estilo "Switch Pro" Bluetooth funciona e é o mais barato. Se você já tem
+  Xbox ou DualSense, também servem. Dá ainda para controlar pelo PC, pela rede (veja o guia de pareamento do
+  [software oficial](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/pair-a-gamepad.md)).
+- **Câmera e sensor ToF (≈ R$ 330 com cabos):** o pato anda sem eles. Dá para comprar depois.
+- **AliExpress Choice:** itens Choice têm frete grátis quando o pedido passa de R$ 99. Junte itens pequenos
+  (parafusos, cabos, filamento) no mesmo pedido.
+- **Filamento:** o pato inteiro gasta cerca de 315 g de PLA e 25 g de TPU. Um rolo de 250 g de TPU sobra.
+
+## Passo a passo
+
+1. **Comprar as peças** — [`COMPRAS.md`](COMPRAS.md). Os servos e as placas levam de 2 a 3 semanas para chegar.
+2. **Imprimir** — [`impressao/LEIA-ME.md`](impressao/LEIA-ME.md). Comece pela peça de teste do quadril para conferir o
+   encaixe do servo, depois pernas, tronco e cabeça (≈ 16h30 de impressão).
+3. **Montar** — [`docs/Manual de montagem Microduck PT.pdf`](docs/). Os vídeos do autor da réplica (playlist
+   "MicroDuck 从零安装教程", canal 机械行者Robo no Bilibili) mostram cada parafuso.
+4. **Software** — em preparação.
+
+## Arquivos
 
 | Pasta / arquivo | O que tem |
 |---|---|
-| [`impressao/creality_print_k1max/`](impressao/creality_print_k1max/) | Projetos **prontos** do Creality Print 7 (K1 Max + CFS-C, Hyper PLA), já com as configurações e fatiados. É só abrir e mandar imprimir. |
-| [`impressao/placas_3mf/`](impressao/placas_3mf/) | As 5 placas organizadas para a mesa de 300 × 300 mm, sem configuração de fatiador (servem para qualquer slicer). |
-| [`impressao/stl/`](impressao/stl/) | Cada peça separada, com a quantidade no nome (`canela_x2.stl`). |
-| [`impressao/opcional_patins/`](impressao/opcional_patins/) | Peças só da versão com patins. Não precisa para andar. |
-| [`impressao/LEIA-ME.md`](impressao/LEIA-ME.md) | Guia de impressão: ordem, configurações de PLA e TPU, dicas. |
-| [`docs/Manual de montagem Microduck PT.pdf`](docs/) | Manual de montagem traduzido para português, com as 20 figuras. |
-| [`docs/manual_original_chines.pdf`](docs/) | Manual original em chinês (21 páginas). |
-| [`COMPRAS.md`](COMPRAS.md) | Lista de peças compradas, com links e preços pagos. |
-| [`scripts/`](scripts/) | Scripts Python que geraram as placas e o PDF do manual. |
+| [`impressao/creality_print_k1max/`](impressao/creality_print_k1max/) | Projetos prontos do Creality Print 7 para **Creality K1 Max** (com CFS-C, Hyper PLA), já fatiados. |
+| [`impressao/placas_3mf/`](impressao/placas_3mf/) | As 5 placas para mesa de 300 × 300 mm, sem configuração (qualquer fatiador). |
+| [`impressao/stl/`](impressao/stl/) | Cada peça separada, com a quantidade no nome (`canela_x2.stl`). Use para impressoras com mesa menor. |
+| [`impressao/opcional_patins/`](impressao/opcional_patins/) | Peças só da versão com patins. |
+| [`docs/`](docs/) | Manual de montagem em português (com figuras) e o original em chinês. |
+| [`COMPRAS.md`](COMPRAS.md) | Lista de materiais, links e preços pagos. |
+| [`scripts/`](scripts/) | Scripts Python usados para montar as placas e o PDF. |
 
 ![Prévia das placas](impressao/previa_placas.png)
 
-## Ordem de impressão (PLA)
+## Andamento
 
-| Arquivo | Tempo | PLA |
-|---|---|---|
-| `PRONTO_0_teste_quadril.3mf` — teste de encaixe do servo | 28 min | 5 g |
-| `PRONTO_placa3_pernas.3mf` | 4h54 | 89 g |
-| `PRONTO_placa2_tronco.3mf` | 4h31 | 83 g |
-| `PRONTO_placa1_cabeca.3mf` | 6h34 | 138 g |
+- [x] Lista de materiais com preços reais
+- [x] Arquivos de impressão para Creality K1 Max
+- [x] Manual de montagem em português
+- [ ] Teste de encaixe impresso e conferido
+- [ ] Primeira montagem completa
+- [ ] Guia de software (Radxa ZERO 3W) em português
+- [ ] Perfis para outras impressoras (Bambu Lab, Ender, Kobra…)
 
-Total: cerca de 16h30 e 315 g de PLA. O bico e a mandíbula macios (placa 5) são de **TPU 95A**,
-cerca de 25 g. A placa 4 só é necessária para quem não usar o kit de peças de alumínio.
+## Como ajudar
 
-Perfil de processo usado no Creality Print: 0,20 mm Standard da K1 Max com 3 paredes, topo 5 / fundo 3,
-20 % de preenchimento giroide, suporte em árvore automático e brim automático.
+Montou o seu? Achou mais barato? Imprimiu em outra impressora? Contribuições são muito bem-vindas:
 
-## Status
-
-- [x] Peças compradas (ver [`COMPRAS.md`](COMPRAS.md))
-- [x] Arquivos de impressão preparados para a K1 Max
-- [x] Manual em português
-- [ ] Impressão do teste de encaixe
-- [ ] Impressão das placas de PLA
-- [ ] Impressão do bico em TPU
-- [ ] Montagem
-- [ ] Software (Radxa ZERO 3W)
+- **Preços e lojas:** abra uma *issue* ou um *pull request* em [`COMPRAS.md`](COMPRAS.md) com o link, o preço pago
+  (com frete e imposto) e a data.
+- **Perfis de impressão:** mande o projeto da sua impressora numa pasta nova em `impressao/` (por exemplo,
+  `impressao/bambu_a1/`), com tempo e gasto de filamento.
+- **Correções no manual e dúvidas de montagem:** abra uma *issue*.
 
 ## Créditos e licença
 
-> Esta é uma **réplica feita por terceiros**, não o projeto oficial. Não tem ligação com a
-> Pollen Robotics nem é endossada por ela. O Microduck é um produto comercial da Pollen Robotics.
-
-- **Modelos 3D originais:** Pollen Robotics, publicados em
-  [`pollen-robotics/microduck_rl`](https://github.com/pollen-robotics/microduck_rl) sob CC BY-NC-SA.
-- **Réplica para Feetech HD-1910, desenhos e manual original:** 机械行者Robo (fanhao375),
-  em [`fanhao375/microduck-replica-cad`](https://github.com/fanhao375/microduck-replica-cad),
-  sob CC BY-NC-SA 4.0. Vídeos de montagem: playlist "MicroDuck 从零安装教程" no Bilibili.
-- **Este repositório** (placas reorganizadas para a K1 Max, projetos do Creality Print, tradução do
-  manual e documentação) é um trabalho derivado e segue a mesma licença:
-  **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br)**
-  — atribuição, uso não comercial e compartilhamento pela mesma licença. Ver [`LICENSE`](LICENSE).
+- **Modelos 3D originais:** Pollen Robotics, em
+  [`pollen-robotics/microduck_rl`](https://github.com/pollen-robotics/microduck_rl), sob CC BY-NC-SA.
+- **Réplica para Feetech HD-1910, desenhos e manual original:** 机械行者Robo (fanhao375), em
+  [`fanhao375/microduck-replica-cad`](https://github.com/fanhao375/microduck-replica-cad), sob CC BY-NC-SA 4.0.
+- **Este repositório** é um trabalho derivado e segue a mesma licença:
+  **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br)** — dê o crédito, não use para
+  fins comerciais e compartilhe pela mesma licença. Ver [`LICENSE`](LICENSE).

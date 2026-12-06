@@ -1,26 +1,18 @@
-# Lista de compras
+# Lista de materiais e preços
 
-Peças compradas para a montagem, quase todas no AliExpress (dezembro de 2026).
-Os preços são os que paguei, **com frete e imposto**, e mudam com o tempo.
-Os anúncios podem sair do ar.
+Tudo o que foi comprado para a primeira montagem, quase tudo no AliExpress, em dezembro de 2026.
+Os valores são os **pagos de verdade, com frete e imposto**, salvo onde está indicado. Preços e anúncios
+mudam; se achar mais barato, mande um *pull request* (veja "Como ajudar" no [README](README.md)).
 
-## Eletrônica principal
+**Total para o pato andar: ≈ R$ 3.100. Com todos os opcionais: ≈ R$ 3.790.**
 
-| Item | Qtd | Pago | Link |
-|---|---|---|---|
-| Servo Feetech HD-1910 (12 kg, 6 V, eixo duplo, barramento TTL) | 15 | ~R$ 1.790 no total, em 8 pedidos | ver abaixo |
-| Radxa ZERO 3W, 1 GB RAM | 1 | — | já tinha |
-| "Chapéu" (HAT) Microduck para a Radxa | 1 | R$ 279,54 | [1005013589535285](https://pt.aliexpress.com/item/1005013589535285.html) |
-| Conector 2×20 pinos para a placa | 1 | R$ 39,10 | [1005012943223209](https://pt.aliexpress.com/item/1005012943223209.html) |
-| Módulo IMU para réplica do Microduck (LSM6DSV16X) | 1 | R$ 396,67 junto com o hub | [1005013632938309](https://pt.aliexpress.com/item/1005013632938309.html) |
-| Hub de distribuição dos servos (com cabo e parafusos) | 1 | (no pedido acima) | [1005013619647951](https://pt.aliexpress.com/item/1005013619647951.html) |
-| Câmera / acessório Microduck com câmera (USB) | 1 | R$ 205,63 | [1005013604005955](https://pt.aliexpress.com/item/1005013604005955.html) |
-| Sensor de distância ToF VL53L5X V2 (VL53L5CX, com tampa) | 1 | R$ 74,67 | [1005006864257651](https://pt.aliexpress.com/item/1005006864257651.html) |
-| Bateria Viltrox NP-F550 com carga USB-C | 1 | R$ 111,69 | [1005009889508088](https://pt.aliexpress.com/item/1005009889508088.html) |
-| Dissipador de cobre para Radxa ZERO 3W | 1 | R$ 37,33 | [1005012750436919](https://pt.aliexpress.com/item/1005012750436919.html) |
-| Cartão microSD SanDisk A1 | 1 | R$ 55,29 | [1005009230821534](https://pt.aliexpress.com/item/1005009230821534.html) |
+## Essencial
 
-Pedidos dos servos HD-1910:
+### Servos — ≈ R$ 1.790
+
+15 × **Feetech HD-1910** (12 kg, 6 V, eixo duplo, barramento TTL), ≈ R$ 120 cada. O preço varia bastante entre lojas e
+variações (HD1910, HD1910M, HD-1910-C); vale comparar. Os anúncios usados na primeira montagem, em 8 pedidos:
+
 [1005013705472630](https://pt.aliexpress.com/item/1005013705472630.html) ·
 [1005013413792270](https://pt.aliexpress.com/item/1005013413792270.html) ·
 [1005013429290333](https://pt.aliexpress.com/item/1005013429290333.html) ·
@@ -30,34 +22,52 @@ Pedidos dos servos HD-1910:
 [1005013609184988](https://pt.aliexpress.com/item/1005013609184988.html) ·
 [1005013339287848](https://pt.aliexpress.com/item/1005013339287848.html)
 
-## Mecânica
+### Eletrônica — ≈ R$ 1.150
 
 | Item | Qtd | Pago | Link |
 |---|---|---|---|
-| Peças metálicas Microduck em liga de alumínio (kit de 7 peças + rolamentos) | 2 pedidos | R$ 146,52 + R$ 109,41 | [1005013681691620](https://pt.aliexpress.com/item/1005013681691620.html) |
-| Parafusos autoatarraxantes HZYUEGOU (M2 e M2,6, cabeça Phillips) | 4 pedidos | ~R$ 48 no total | [1005002305665195](https://pt.aliexpress.com/item/1005002305665195.html) |
-| Trava-rosca 243 | 1 | R$ 12,12 | [1005012101049996](https://pt.aliexpress.com/item/1005012101049996.html) |
+| Radxa ZERO 3W (1 GB RAM é suficiente) | 1 | ≈ R$ 232 (preço do anúncio) | [1005007614734251](https://pt.aliexpress.com/item/1005007614734251.html) |
+| "Chapéu" (HAT) Microduck para a Radxa — alimentação e barramento dos servos | 1 | R$ 279,54 | [1005013589535285](https://pt.aliexpress.com/item/1005013589535285.html) |
+| Conector 2×20 pinos (a Radxa vem sem o conector soldado) | 1 | R$ 39,10 | [1005012943223209](https://pt.aliexpress.com/item/1005012943223209.html) |
+| Módulo IMU para réplica do Microduck (LSM6DSV16X) | 1 | R$ 396,67 junto com o hub | [1005013632938309](https://pt.aliexpress.com/item/1005013632938309.html) |
+| Hub de distribuição dos servos (com cabo e parafusos) | 1 | (no pedido acima) | [1005013619647951](https://pt.aliexpress.com/item/1005013619647951.html) |
+| Bateria Viltrox NP-F550 com carga USB-C | 1 | R$ 111,69 | [1005009889508088](https://pt.aliexpress.com/item/1005009889508088.html) |
+| Dissipador de cobre para Radxa ZERO 3W | 1 | R$ 37,33 | [1005012750436919](https://pt.aliexpress.com/item/1005012750436919.html) |
+| Cartão microSD SanDisk A1 | 1 | R$ 55,29 | [1005009230821534](https://pt.aliexpress.com/item/1005009230821534.html) |
 
-## Cabos
-
-| Item | Qtd | Pago | Link |
-|---|---|---|---|
-| Cabo USB 0,3 m (para a câmera) | 2 | R$ 18,70 + R$ 18,77 | [1005012965514298](https://pt.aliexpress.com/item/1005012965514298.html) |
-| Cabo SH1.0 de 4 pinos (sensor ToF) | 1 | R$ 13,33 | [1005007892626871](https://pt.aliexpress.com/item/1005007892626871.html) |
-
-## Impressão e controle
+### Mecânica e impressão — ≈ R$ 165
 
 | Item | Qtd | Pago | Link |
 |---|---|---|---|
-| Filamento PLA Creality Hyper PLA | — | — | já tinha |
-| Filamento TPU 95A Likesilk, amarelo, 250 g (bico e mandíbula) | 1 | R$ 71,95 | [1005009131466018](https://pt.aliexpress.com/item/1005009131466018.html) |
-| Controle sem fio estilo Switch Pro (Bluetooth) | 1 | R$ 96,12 | [1005011977372278](https://pt.aliexpress.com/item/1005011977372278.html) |
+| Parafusos autoatarraxantes M2 e M2,6, cabeça Phillips (HZYUEGOU) | 4 pedidos | ≈ R$ 49 no total | [1005002305665195](https://pt.aliexpress.com/item/1005002305665195.html) |
+| Trava-rosca 243 (só para parafuso em metal) | 1 | R$ 12,12 | [1005012101049996](https://pt.aliexpress.com/item/1005012101049996.html) |
+| PLA (≈ 315 g; usado Creality Hyper PLA) | — | ≈ R$ 30 | qualquer PLA de boa qualidade |
+| TPU 95A 1,75 mm, 250 g (bico e mandíbula macios, ≈ 25 g) | 1 | R$ 71,95 | [1005009131466018](https://pt.aliexpress.com/item/1005009131466018.html) |
 
-O controle: o guia de pareamento do software oficial
+Peças de alumínio **não** são necessárias: a `placa4` imprime as mesmas peças em PLA.
+
+## Opcional — ≈ R$ 685
+
+| Item | Para quê | Pago | Link |
+|---|---|---|---|
+| Acessório Microduck com câmera (USB) | Visão | R$ 205,63 | [1005013604005955](https://pt.aliexpress.com/item/1005013604005955.html) |
+| 2 × cabo USB 0,3 m | Ligar a câmera | R$ 37,47 | [1005012965514298](https://pt.aliexpress.com/item/1005012965514298.html) |
+| Sensor ToF VL53L5X V2 (VL53L5CX, com tampa) | Detectar obstáculos | R$ 74,67 | [1005006864257651](https://pt.aliexpress.com/item/1005006864257651.html) |
+| Cabo SH1.0 de 4 pinos | Ligar o sensor ToF | R$ 13,33 | [1005007892626871](https://pt.aliexpress.com/item/1005007892626871.html) |
+| Peças metálicas Microduck em alumínio (kit de 7 peças + rolamentos) | Mais rigidez que o PLA | R$ 255,93 (2 pedidos) | [1005013681691620](https://pt.aliexpress.com/item/1005013681691620.html) |
+| Controle sem fio estilo Switch Pro (Bluetooth) | Pilotar o pato | R$ 96,12 | [1005011977372278](https://pt.aliexpress.com/item/1005011977372278.html) |
+
+Sobre o controle: o guia de pareamento do software oficial
 ([`pair-a-gamepad.md`](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/pair-a-gamepad.md))
 cita controles Xbox, DualSense e os "Pro Controller" genéricos estilo Nintendo Switch. O genérico é o mais barato.
-Para parear: `sudo robotctl pad pair`.
+Quem já tem um desses não precisa comprar. Para parear: `sudo robotctl pad pair`.
+
+## Dicas de compra
+
+- **Choice:** o frete fica grátis quando os itens Choice do pedido passam de R$ 99. Junte os itens pequenos.
+- **Imposto:** o AliExpress mostra o imposto estimado antes de pagar; os valores desta lista já o incluem.
+- **Prazo:** a previsão de entrega dos pedidos foi de 2 a 3 semanas. Imprima as peças enquanto espera.
 
 ## Pendências
 
-- Medir o conector da câmera USB (passo PH2.0 ou 1,25 mm) para confirmar o cabo.
+- Confirmar o conector da câmera USB (passo PH2.0 ou 1,25 mm) para indicar o cabo certo.
