@@ -101,12 +101,13 @@ def write_3mf(path, layout):
           'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" '
           'xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" requiredextensions="p"')
     files, res, build, cfg = {}, [], [], []
-    oid = 1
+    gid = 0
     for k, (name, parts, t) in enumerate(layout):
         sub_ids, comps, partcfg = [], [], []
         sub = []
         for j, (m, ext, pname) in enumerate(parts):
-            sid = j + 1
+            gid += 1
+            sid = gid
             sub.append(mesh_xml(sid, m))
             comps.append(f'<component p:path="/3D/Objects/object_{k + 1}.model" objectid="{sid}" '
                          f'p:UUID="{uuid.uuid4()}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>')

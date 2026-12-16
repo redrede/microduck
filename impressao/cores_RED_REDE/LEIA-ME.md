@@ -21,9 +21,17 @@ nessas primeiras camadas e as letras saem lisas, encostadas na mesa PEI.
 Os números dos filamentos nos arquivos seguem os slots 1 a 4 do CFS (1 cinza, 2 branco, 3 preto,
 4 vermelho). Se os seus rolos estiverem em outros slots, troque o filamento de cada peça no Creality Print.
 
-**Atenção:** estes arquivos ainda não foram fatiados nem impressos. Ao abrir a placa vermelha, confira
-se os cascos do tronco aparecem com as letras em branco. Se aparecerem todos vermelhos, selecione a
-parte "letras RED REDE" de cada casco e troque o filamento para o branco.
+Fatiado no Creality Print 7 (perfil 0,20 mm, 3 paredes, 20 % giroide, suporte em árvore):
+
+| Placa | Tempo | Filamento |
+|---|---|---|
+| vermelha (com as letras) | 7h31 | 134 g (letras: < 1 g de branco, 3 trocas de cor) |
+| branca | 3h02 | 70 g |
+| cinza | 2h28 | 42 g |
+| preta | 3h35 | 64 g |
+
+Ao abrir a placa vermelha, confira na lista de objetos que cada casco do tronco tem a parte
+"letras RED REDE" no filamento branco.
 
 Para usar outro texto ou logo, veja `scripts/visual/` (`logo_vector.py` vetoriza a imagem do logo,
 `inlay.py` embute as letras nos cascos e `color_plates.py` monta as placas por cor).
