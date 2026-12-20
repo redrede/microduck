@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como montar o Microduck, passo a passo</title>
+<meta name="description" content="Manual ilustrado em português para montar o Microduck, o pato robô bípede da Pollen Robotics, com peças impressas em 3D e servos Feetech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F4F5F7; --tinta:#16181C; --grafite:#5A5F68; --linha:#D5D9DF;
+  --vermelho:#D7141A; --amarelo:#F3BE12; --branco:#FFFFFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.6;font-variation-settings:"wdth" 100}
+a{color:var(--vermelho)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+img{max-width:100%;display:block}
+
+/* topo */
+.topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:center;max-width:1180px;margin:0 auto;padding:3rem 1.5rem 2rem}
+.marca{display:inline-block;background:var(--vermelho);color:#fff;font-weight:800;font-variation-settings:"wdth" 70;line-height:.95;padding:.5rem .6rem;font-size:1.05rem;letter-spacing:.02em;text-decoration:none}
+h1{font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1;margin:1.2rem 0 1rem;font-weight:800;font-variation-settings:"wdth" 72;letter-spacing:-.01em}
+.topo p{max-width:34em;color:var(--grafite);margin:.4rem 0}
+.topo figure{margin:0}
+.topo figure img{width:100%;border-radius:4px}
+.topo figcaption{font-size:.85rem;color:var(--grafite);margin-top:.4rem}
+
+/* layout principal */
+.corpo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem;max-width:1180px;margin:0 auto;padding:1rem 1.5rem 5rem}
+nav.indice{position:sticky;top:1rem;align-self:start;font-size:.92rem}
+nav.indice ol{list-style:none;padding:0;margin:0;border-left:2px solid var(--linha)}
+nav.indice li a{display:flex;gap:.6rem;padding:.3rem .8rem;color:var(--tinta);text-decoration:none;border-left:3px solid transparent;margin-left:-2px}
+nav.indice li a span{color:var(--grafite);font-variation-settings:"wdth" 70;font-weight:700;min-width:1.6em}
+nav.indice li a:hover{border-left-color:var(--grafite)}
+nav.indice li a.ativo{border-left-color:var(--vermelho);font-weight:600}
+nav.indice li a.ativo span{color:var(--vermelho)}
+nav.indice .progresso{margin:1rem 0 0 .9rem;color:var(--grafite);font-size:.85rem}
+
+/* antes de começar */
+.antes{background:var(--branco);border:1px solid var(--linha);padding:1.6rem 1.8rem;margin-bottom:3.5rem}
+.antes h2{margin-top:0}
+h2{font-size:1.7rem;line-height:1.15;font-variation-settings:"wdth" 80;font-weight:800;margin:0 0 .8rem}
+.antes ul{padding-left:1.2rem;margin:.4rem 0}
+.antes li{margin:.35rem 0}
+table.parafusos{border-collapse:collapse;margin:.8rem 0;font-size:.95rem}
+table.parafusos th,table.parafusos td{text-align:left;padding:.35rem 1rem .35rem 0;border-bottom:1px solid var(--linha)}
+table.parafusos th{font-weight:700}
+
+/* passos */
+.passo{display:grid;grid-template-columns:5.5rem minmax(0,1fr);column-gap:1.4rem;margin:0 0 4.5rem;scroll-margin-top:1rem}
+.num{font-size:5.2rem;line-height:.8;font-weight:800;font-variation-settings:"wdth" 62;color:var(--vermelho);text-align:right}
+.passo h2{margin-top:.15rem}
+.passo .resumo{color:var(--grafite);max-width:40em;margin:0 0 1.2rem}
+.vistas{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:0 0 1.4rem}
+.vistas figure{margin:0;background:#E9ECF0}
+.vistas figcaption{font-size:.85rem;padding:.35rem .6rem;color:var(--grafite);background:var(--papel)}
+.detalhes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.8rem}
+.detalhes h3{font-size:1rem;margin:0 0 .5rem;font-weight:700}
+.pecas{list-style:none;padding:0;margin:0}
+.pecas li{border-bottom:1px solid var(--linha)}
+.pecas label{display:flex;gap:.6rem;align-items:flex-start;padding:.4rem 0;cursor:pointer}
+.pecas input{margin-top:.35rem;accent-color:var(--vermelho);width:1.05rem;height:1.05rem;flex:none}
+.pecas small{color:var(--grafite);display:block;font-size:.82rem}
+.pecas .feito{color:var(--grafite);text-decoration:line-through}
+ol.como{padding-left:1.2rem;margin:0}
+ol.como li{margin:.3rem 0}
+.servos{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .9rem}
+.servo{font-weight:700;font-size:.85rem;border:1.5px solid var(--tinta);padding:.05rem .45rem;font-variation-settings:"wdth" 85}
+.cuidado{border-left:4px solid var(--amarelo);background:#FFF8DD;padding:.6rem .9rem;margin:1rem 0 0;font-size:.95rem}
+.foto{margin:1.4rem 0 0}
+.foto img{border-radius:4px}
+.foto figcaption{font-size:.85rem;color:var(--grafite);margin-top:.35rem}
+.semfoto{margin:1.4rem 0 0;border:1.5px dashed var(--linha);padding:.8rem 1rem;color:var(--grafite);font-size:.9rem}
+
+footer{max-width:1180px;margin:0 auto;padding:2rem 1.5rem 3rem;border-top:1px solid var(--linha);color:var(--grafite);font-size:.88rem}
+
+@media (max-width:900px){
+  .topo{grid-template-columns:1fr}
+  .corpo{grid-template-columns:1fr}
+  nav.indice{position:static}
+  nav.indice ol{columns:2}
+  .passo{grid-template-columns:1fr}
+  .num{text-align:left;font-size:3.6rem;margin-bottom:.3rem}
+  .detalhes{grid-template-columns:1fr}
+}
+@media (max-width:560px){.vistas{grid-template-columns:1fr}nav.indice ol{columns:1}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div>
+    <a class="marca" href="https://github.com/redrede/microduck" aria-label="Repositório RED REDE Microduck no GitHub">RED<br>REDE</a>
+    <h1>Como montar o seu Microduck</h1>
+    <p>Manual ilustrado, em português, para montar o pato robô da Pollen Robotics com peças impressas em 3D e servos Feetech HD-1910.</p>
+    <p>Em cada passo você vê o pato com as peças daquele passo em cor e o resto em transparente, as mesmas peças separadas, a lista para conferir e, quando tiver, foto da montagem de verdade.</p>
+  </div>
+  <figure>
+    <img src="img/00_pato_completo.jpg" alt="Render 3D do Microduck montado: tronco vermelho com RED REDE, cabeça branca, olhos e bico amarelos, pernas cinza e brancas, pés vermelhos">
+    <figcaption>O pato pronto, nas cores da versão RED REDE.</figcaption>
+  </figure>
+</header>
+
+<div class="corpo">
+  <nav class="indice" aria-label="Passos da montagem">
+    <ol id="lista-indice"></ol>
+    <p class="progresso" id="progresso" aria-live="polite"></p>
+  </nav>
+
+  <main>
+    <section class="antes" id="antes">
+      <h2>Antes de começar</h2>
+      <ul>
+        <li><strong>Grave o ID de cada servo</strong> e etiquete: perna direita 10 a 14, perna esquerda 20 a 24, pescoço e cabeça 30 a 34. Use o FD da Feetech ou o script <a href="https://github.com/redrede/microduck/tree/main/scripts/servos">configurar_servos.py</a>.</li>
+        <li><strong>Coloque todos os servos no meio (posição 2048)</strong> antes de prender as peças. O script <code>centralizar_servos.py</code> faz isso e segura a posição enquanto você monta.</li>
+        <li><strong>Monte sempre com a perna esticada e o pé plano.</strong> Essa é a posição zero do pato. A calibração fina é feita depois, com ele inteiro.</li>
+        <li>O servo tem disco dos dois lados: o lado <strong>firme</strong> é a saída do motor e o que <strong>gira solto</strong> é só apoio. Encaixe cada peça no lado certo.</li>
+      </ul>
+      <h3>Parafusos</h3>
+      <p>O pato inteiro usa parafuso M2. A medida certa depende da espessura de cada furo:</p>
+      <table class="parafusos">
+        <thead><tr><th>Parafuso</th><th>Onde</th></tr></thead>
+        <tbody>
+          <tr><td>M2 × 6</td><td>A maioria das junções; tornozelo no pé</td></tr>
+          <tr><td>M2 × 4</td><td>Paredes finas</td></tr>
+          <tr><td>M2 × 8</td><td>Furos de 3 a 5 mm de profundidade</td></tr>
+          <tr><td>M2 × 12</td><td>Poucos furos fundos</td></tr>
+        </tbody>
+      </table>
+      <p>Em plástico impresso, pare de apertar quando a cabeça encostar. A rosca espana fácil.</p>
+      <p class="cuidado">Os desenhos usam o modelo 3D do Microduck original, com os servos Dynamixel XL330. O HD-1910 vai no mesmo lugar, mas o formato do servo é um pouco diferente do desenho.</p>
+    </section>
+
+    <div id="passos"></div>
+  </main>
+</div>
+
+<footer>
+  <p>Projeto original: <a href="https://github.com/pollen-robotics">Pollen Robotics</a>. Réplica com servos Feetech: <a href="https://github.com/fanhao375/microduck-replica">fanhao375/microduck-replica</a>. Este manual: <a href="https://github.com/redrede/microduck">redrede/microduck</a>, licença CC BY-NC-SA 4.0.</p>
+  <p>Achou um erro ou tem foto da sua montagem? <a href="https://github.com/redrede/microduck/issues/new?template=montagem.md">Abra uma issue de montagem</a>.</p>
+</footer>
+
+<script>
+const PASSOS = [
+ {id:'01_tronco', curto:'Tronco', titulo:'Tronco: base, bateria e servos do quadril',
+  resumo:'O tronco é a base de tudo. Aqui entram as peças internas, a bateria e os dois servos que giram cada perna para os lados (yaw).',
+  pecas:[['Suporte dos motores','suporte_motores_x1.stl'],['Suporte da bateria','suporte_bateria_x1.stl'],['Base do tronco','tronco_base_x1.stl (ou a peça de alumínio)'],['Trava da placa','trava_placa_banana_x1.stl'],['2 rolamentos 22×16×4',''],['Bateria',''],['2 servos do quadril yaw','']],
+  servos:['10','20'],
+  como:['Encaixe os dois servos de quadril yaw no suporte dos motores, com a saída virada para baixo.','Coloque os rolamentos 22×16×4 nos alojamentos da base.','Prenda a base do tronco e o suporte da bateria com M2 × 6.','Deixe os cabos dos servos saindo pelos furos de passagem, sem prender fio entre peças.'],
+  cuidado:'Confira de que lado fica cada servo: o 10 vai para a perna direita e o 20 para a esquerda.'},
+ {id:'02_quadril_yaw', curto:'Quadril yaw', titulo:'Quadril: peça yaw para roll',
+  resumo:'Esta peça liga a saída do servo yaw ao servo que inclina a perna para o lado (roll).',
+  pecas:[['Peça yaw2roll','quadril_yaw2roll_x2.stl'],['Rolamento 22×16×4',''],['Servo do quadril roll','']],
+  servos:['21'],
+  como:['Encaixe o servo roll na peça yaw2roll.','Coloque o rolamento no lado oposto à saída do servo.','Prenda a peça no disco do servo yaw, com o servo yaw no meio (2048) e a peça reta para baixo.'],
+  cuidado:'Faça primeiro a perna esquerda inteira (passos 2 a 6). A direita é o espelho dela.'},
+ {id:'03_quadril_roll', curto:'Quadril roll', titulo:'Quadril: peça roll',
+  resumo:'A peça hip fica presa no disco do servo roll e segura o servo que levanta a coxa.',
+  pecas:[['Peça do quadril (hip)','quadril_hip_x2.stl']],
+  servos:[],
+  como:['Com o servo roll no meio, prenda a peça hip no disco firme dele.','Verifique se ela fica alinhada com a peça de cima, sem inclinar para os lados.'],
+  cuidado:'Gire o conjunto à mão nos dois sentidos e veja se nada raspa no tronco.'},
+ {id:'04_coxa', curto:'Coxa', titulo:'Coxa com os servos do quadril e do joelho',
+  resumo:'A coxa leva dois servos: o que movimenta a perna para frente e para trás (quadril pitch) e o do joelho.',
+  pecas:[['Coxa esquerda','coxa_esquerda_x1.stl'],['Placa de reforço da coxa','coxa_placa_reforco_x2.stl (ou alumínio)'],['Rolamento 22×16×4',''],['Servo do quadril pitch',''],['Servo do joelho','']],
+  servos:['22','23'],
+  como:['Encaixe os dois servos na coxa.','Feche com a placa de reforço por fora, usando M2 × 6.','Coloque o rolamento no lado do apoio.','Prenda o conjunto na peça hip pelo disco do servo pitch, com a coxa reta para baixo.'],
+  cuidado:'A coxa esquerda e a direita são diferentes (espelhadas). Confira o nome do arquivo antes de montar.'},
+ {id:'05_canela', curto:'Canela', titulo:'Canela com o servo do tornozelo',
+  resumo:'A canela fica presa no disco do servo do joelho e carrega o servo do tornozelo.',
+  pecas:[['Canela','canela_x2.stl'],['Servo do tornozelo','']],
+  servos:['24'],
+  como:['Encaixe o servo do tornozelo na canela.','Com o servo do joelho no meio, prenda a canela no disco dele, alinhada com a coxa (perna esticada).'],
+  cuidado:'Se a canela ficar torta com o servo no meio, solte o disco e encaixe de novo nos dentes na posição reta.'},
+ {id:'06_tornozelo_pe', curto:'Tornozelo e pé', titulo:'Tornozelo e pé',
+  resumo:'O tornozelo cinza é parafusado no pé vermelho, que recebe a sola preta por baixo.',
+  pecas:[['Tornozelo esquerdo','tornozelo_esquerdo_x1.stl'],['Pé esquerdo','pe_esquerdo_x1.stl'],['Sola esquerda','sola_esquerda_x1.stl'],['Rolamento 6700',''],['1 parafuso M2 × 6','tornozelo no pé']],
+  servos:[],
+  como:['Encaixe a sola preta no pé vermelho.','Coloque o tornozelo sobre o pé e aperte o M2 × 6 no furo do centro. Pare quando a cabeça encostar no rebaixo.','Coloque o rolamento 6700 no furo lateral do tornozelo.','Prenda o tornozelo no disco do servo do tornozelo, com o pé plano.'],
+  cuidado:'Limpe bem o suporte de dentro da fenda da sola antes de encaixar no pé. Suporte preso ali quebra a sola na montagem.',
+  fotos:[['fotos/pes_montados.jpg','Os dois pés montados: sola preta, pé vermelho e tornozelo cinza.'],['fotos/pes_parafusados.jpg','O mesmo conjunto com o parafuso M2 × 6 no centro do tornozelo.']]},
+ {id:'07_perna_direita', curto:'Perna direita', titulo:'Perna direita',
+  resumo:'Repita os passos 2 a 6 com as peças da direita. Tudo é espelhado em relação à esquerda.',
+  pecas:[['Peças "_direita" / "_direito"','coxa, tornozelo, pé e sola'],['Peças iguais nas duas pernas','yaw2roll, hip, canela, placa de reforço'],['4 servos','']],
+  servos:['11','12','13','14'],
+  como:['Monte na mesma ordem: yaw2roll, hip, coxa, canela, tornozelo e pé.','Confira que o pé direito fica plano e na mesma altura do esquerdo.'],
+  cuidado:'Use os servos 11 a 14 nesta perna. Trocar de perna faz o pato mexer o lado errado.'},
+ {id:'08_pescoco', curto:'Base do pescoço', titulo:'Pescoço: base e servos',
+  resumo:'A base do pescoço fica em cima do tronco e leva os servos que inclinam o pescoço e a cabeça.',
+  pecas:[['2 placas do pescoço','pescoco_placa_x2.stl (ou alumínio)'],['Guia de cabos',''],['Servo do pescoço pitch',''],['Servo da cabeça pitch','']],
+  servos:['30','31'],
+  como:['Encaixe os dois servos entre as placas do pescoço.','Prenda o conjunto no topo do tronco.','Passe os cabos pela guia, deixando folga para o pescoço inclinar.'],
+  cuidado:'Deixe sobra de cabo: a cabeça abaixa e levanta bastante, e fio curto puxa o conector.'},
+ {id:'09_pescoco_pitch', curto:'Pescoço pitch', titulo:'Pescoço: peça de inclinação',
+  resumo:'A peça neck pitch liga o servo do pescoço à parte de cima, onde a cabeça gira.',
+  pecas:[['Peça do pescoço pitch','pescoco_pitch_x1.stl'],['Bucha do eixo','']],
+  servos:[],
+  como:['Com o servo 30 no meio, prenda a peça no disco dele, com o pescoço na vertical.','Coloque a bucha no eixo do lado do apoio.'],
+  cuidado:'Incline o pescoço à mão para frente e para trás e veja se não encosta nos cascos do tronco.'},
+ {id:'10_cabeca_yaw', curto:'Giro da cabeça', titulo:'Cabeça: giro para os lados',
+  resumo:'Esta etapa leva o servo que gira a cabeça para a direita e a esquerda.',
+  pecas:[['Peça yaw/roll da cabeça','quadril_yaw_roll_motion_x1.stl'],['Superfície do rolamento',''],['Rolamento 22×16×4',''],['Servo da cabeça yaw','']],
+  servos:['32'],
+  como:['Encaixe o servo yaw na peça yaw/roll.','Coloque o rolamento e a superfície de apoio.','Prenda no disco do servo 31, com a cabeça olhando para frente.'],
+  cuidado:'Apesar do nome do arquivo, a peça "quadril_yaw_roll_motion" é da cabeça.'},
+ {id:'11_cabeca', curto:'Cabeça', titulo:'Cabeça: cascos, olhos e bico',
+  resumo:'A cabeça fecha com o casco de baixo vermelho, o de cima branco, a face, os olhos e o bico macio.',
+  pecas:[['Casco inferior da cabeça','cabeca_casco_inferior_x1.stl (vermelho)'],['Casco superior da cabeça','cabeca_casco_superior_x1.stl (branco)'],['Face','face_x1.stl'],['Olhos','olhos_x1.stl (TPU amarelo)'],['Bico macio','bico_macio_TPU_x1.stl'],['Câmera e rolamentos',''],['Servos da cabeça roll e da boca','']],
+  servos:['33','34'],
+  como:['Monte os dois servos e a câmera no casco inferior.','Encaixe a face e os olhos na frente.','Coloque o bico macio de TPU.','Feche com o casco superior, sem prender o cabo da câmera.'],
+  cuidado:'A janela da câmera fica para a frente. Confira antes de fechar o casco.'},
+ {id:'12_mandibula', curto:'Mandíbula', titulo:'Mandíbula',
+  resumo:'A mandíbula vermelha leva a mandíbula macia de TPU e abre e fecha com o servo da boca.',
+  pecas:[['Mandíbula','mandibula_x1.stl (vermelho)'],['Mandíbula macia','mandibula_macia_TPU_x1.stl (amarelo)']],
+  servos:[],
+  como:['Encaixe a mandíbula macia na mandíbula.','Com o servo 34 no meio, prenda a mandíbula com a boca fechada.'],
+  cuidado:'Abra e feche a boca à mão: ela não pode raspar no bico de cima.'},
+ {id:'13_cascos_tronco', curto:'Cascos do tronco', titulo:'Fechar o tronco: a camiseta RED REDE',
+  resumo:'Por último entram os dois cascos laterais do tronco, a "camiseta" vermelha com RED REDE.',
+  pecas:[['Casco esquerdo do tronco','tronco_casco_esquerdo (com letras)'],['Casco direito do tronco','tronco_casco_direito (com letras)']],
+  servos:[],
+  como:['Confira todos os cabos antes de fechar.','Encaixe os dois cascos e prenda com M2 × 6.'],
+  cuidado:'Feche o tronco só depois de testar todos os servos. Abrir de novo é trabalhoso.',
+  fotos:[['fotos/lateral_red_rede_v1.jpg','Primeira impressão da lateral com letras embutidas. A versão do arquivo atual tem letras mais fundas e mais fechadas.']]}
+];
+
+const chave = 'microduck-pecas';
+let marcadas = {};
+try { marcadas = JSON.parse(localStorage.getItem(chave) || '{}'); } catch (e) { marcadas = {}; }
+const salvar = () => { try { localStorage.setItem(chave, JSON.stringify(marcadas)); } catch (e) {} };
+
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const alvo = document.getElementById('passos');
+const indice = document.getElementById('lista-indice');
+let total = 0;
+
+PASSOS.forEach((p, i) => {
+  const n = i + 1;
+  const ancora = 'passo-' + n;
+  indice.insertAdjacentHTML('beforeend', `<li><a href="#${ancora}"><span>${n}</span>${esc(p.curto)}</a></li>`);
+  const pecas = p.pecas.map(([nome, arq], j) => {
+    const k = p.id + ':' + j; total++;
+    const ok = marcadas[k] ? 'checked' : '';
+    return `<li><label><input type="checkbox" data-k="${k}" ${ok}><span class="${ok ? 'feito' : ''}">${esc(nome)}${arq ? `<small>${esc(arq)}</small>` : ''}</span></label></li>`;
+  }).join('');
+  const servos = p.servos.length ? `<h3>Servos deste passo</h3><div class="servos">${p.servos.map(s => `<span class="servo">ID ${s}</span>`).join('')}</div>` : '';
+  const fotos = p.fotos ? p.fotos.map(([src, leg]) => `<figure class="foto"><img src="${src}" alt="${esc(leg)}" loading="lazy"><figcaption>${esc(leg)}</figcaption></figure>`).join('')
+    : `<p class="semfoto">Ainda sem foto da montagem real deste passo. <a href="https://github.com/redrede/microduck/issues/new?template=montagem.md">Mande a sua</a>.</p>`;
+  alvo.insertAdjacentHTML('beforeend', `
+  <section class="passo" id="${ancora}">
+    <div class="num" aria-hidden="true">${n}</div>
+    <div>
+      <h2>${esc(p.titulo)}</h2>
+      <p class="resumo">${esc(p.resumo)}</p>
+      <div class="vistas">
+        <figure><img src="img/${p.id}_montado.jpg" alt="Passo ${n} montado: peças novas em cor, o que já foi montado em transparente" loading="lazy"><figcaption>Montado: peças deste passo em cor</figcaption></figure>
+        <figure><img src="img/${p.id}_explodido.jpg" alt="Passo ${n} em vista explodida: peças afastadas de onde se encaixam" loading="lazy"><figcaption>Peças separadas, perto de onde entram</figcaption></figure>
+      </div>
+      <div class="detalhes">
+        <div><h3>Separe</h3><ul class="pecas">${pecas}</ul></div>
+        <div>${servos}<h3>Como montar</h3><ol class="como">${p.como.map(c => `<li>${esc(c)}</li>`).join('')}</ol></div>
+      </div>
+      <p class="cuidado">${esc(p.cuidado)}</p>
+      ${fotos}
+    </div>
+  </section>`);
+});
+
+const progresso = document.getElementById('progresso');
+const atualiza = () => {
+  const feitas = Object.values(marcadas).filter(Boolean).length;
+  progresso.textContent = `${feitas} de ${total} itens separados`;
+};
+atualiza();
+alvo.addEventListener('change', e => {
+  const cb = e.target.closest('input[type=checkbox]');
+  if (!cb) return;
+  marcadas[cb.dataset.k] = cb.checked;
+  cb.nextElementSibling.classList.toggle('feito', cb.checked);
+  salvar(); atualiza();
+});
+
+const links = [...indice.querySelectorAll('a')];
+const obs = new IntersectionObserver(ents => {
+  ents.forEach(en => {
+    if (en.isIntersecting) {
+      links.forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === '#' + en.target.id));
+    }
+  });
+}, {rootMargin: '-30% 0px -60% 0px'});
+document.querySelectorAll('.passo').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

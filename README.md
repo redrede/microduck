@@ -46,7 +46,7 @@ Os servos são mais da metade do custo. É neles que vale pesquisar preço com c
 1. **Comprar as peças** — [`COMPRAS.md`](COMPRAS.md). Os servos e as placas levam de 2 a 3 semanas para chegar.
 2. **Imprimir** — [`impressao/LEIA-ME.md`](impressao/LEIA-ME.md). Comece pela peça de teste do quadril para conferir o
    encaixe do servo, depois pernas, tronco e cabeça (≈ 16h30 de impressão).
-3. **Montar** — [`docs/Manual de montagem Microduck PT.pdf`](docs/). Os vídeos do autor da réplica (playlist
+3. **Montar** — **[manual ilustrado passo a passo](https://redrede.github.io/microduck/montagem/)** (renders 3D de cada passo, vista explodida, lista de peças e fotos reais). Versão em PDF: [`docs/Manual de montagem Microduck PT.pdf`](docs/). Os vídeos do autor da réplica (playlist
    "MicroDuck 从零安装教程", canal 机械行者Robo no Bilibili) mostram cada parafuso.
 4. **Software** — em preparação.
 
@@ -82,6 +82,8 @@ e montam as placas por cor.
 - [x] Lista de materiais com preços reais
 - [x] Arquivos de impressão para Creality K1 Max
 - [x] Manual de montagem em português
+- [x] Manual ilustrado no site (GitHub Pages)
+- [x] Scripts para gravar ID e centralizar os servos ([`scripts/servos/`](scripts/servos/))
 - [ ] Teste de encaixe impresso e conferido
 - [ ] Primeira montagem completa
 - [ ] Guia de software (Radxa ZERO 3W) em português
