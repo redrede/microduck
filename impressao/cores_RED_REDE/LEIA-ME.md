@@ -39,3 +39,13 @@ Para usar outro texto ou logo, veja `scripts/visual/` (`logo_vector.py` vetoriza
 As placas 4 (peças finas, se não usar alumínio) e os patins não estão aqui; use as de `../placas_3mf/`.
 
 ![Placas por cor](previa_placas_cor.png)
+
+## Lições da primeira montagem (dez/2026)
+
+| Problema | Solução | Arquivo |
+|---|---|---|
+| Canelas deitadas saem cheias de marca de suporte dos dois lados | Imprimir **em pé**, na borda comprida, **sem suporte** e com brim de 5 mm | `reimp_canelas_em_pe_sem_suporte.3mf` |
+| Letras RED REDE falhadas, com vermelho aparecendo dentro do branco | Letras com 1,0 mm (5 camadas), 1 contorno + miolo sólido, +5% de fluxo nas letras e **purga vermelho→branco em 700 mm³** (o padrão era 102) | `cor1b_vermelho_so_laterais_RED_REDE_v2.3mf` |
+| Sem as peças de alumínio | As 7 peças em PLA preto, 100% de preenchimento e 4 paredes | `cor4b_preto_substitutos_aluminio_100pct.3mf` |
+| Sola quebrou ao montar | Suporte só a partir da mesa, distância maior do suporte e brim; limpar a fenda antes de encaixar | — |
+| TPU falhando na K1 Max | Carregar pelo suporte externo (não pelo CFS); 15 mm/s na primeira camada, acelerações 3000 (500 na 1ª camada), 2 mm³/s, 240 °C, mesa a 50 °C, retração 0 | `cor5_TPU_amarelo_bico_mandibula_e_olhos.3mf` |
