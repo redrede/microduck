@@ -63,8 +63,8 @@ Cuidado também com as OV5647, bem parecidas e mais baratas, que usam outro sens
 desligado e confira o lado dos contatos nas duas pontas.
 
 **Alto-falante:** liga na saída "Speak." do HAT, que já tem o amplificador e um microfone na placa. Conforme o vendedor,
-o HAT vem com borne de parafuso ou com um conector branco pequeno de 2 pinos. Se o plugue não encaixar, solde os dois
-fios nos dois furos dourados ao lado de "Speak." (TP3 e TP4 no projeto oficial, a saída do amplificador). Nunca ligue
+o HAT vem com borne de parafuso ou com um conector branco pequeno de 2 pinos (medido por foto: passo de 1,25 mm, o
+mesmo do plugue deste alto-falante). Se não encaixar, solde os dois fios nos dois furos dourados ao lado de "Speak." (TP3 e TP4 no projeto oficial, a saída do amplificador). Nunca ligue
 nenhum dos dois fios ao GND.
 
 Sobre o controle: o guia de pareamento do software oficial
@@ -82,4 +82,4 @@ Quem já tem um desses não precisa comprar. Para parear: `sudo robotctl pad pai
 
 - Confirmar na montagem o encaixe da câmera de 160° nos quatro pinos da face (furos a 21 × 13,5 mm no modelo) e a
   passagem da lente pelo olho (furo de 14,4 mm).
-- Confirmar o plugue do alto-falante no HAT com conector branco (passo de 1,25 ou 1,5 mm).
+- Confirmar com a peça na mão o plugue do alto-falante no HAT de conector branco (1,25 mm, medido por foto).
