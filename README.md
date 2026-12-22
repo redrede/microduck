@@ -25,7 +25,7 @@ detalhes em [`COMPRAS.md`](COMPRAS.md).
 | Bateria, microSD, dissipador | R$ 205 |
 | Parafusos, trava-rosca, filamento (PLA + TPU) | R$ 165 |
 | **Total para o pato andar** | **≈ R$ 3.100** |
-| Opcionais: câmera e cabos, sensor ToF, peças de alumínio, controle | + R$ 685 |
+| Opcionais: câmera, alto-falante, sensor ToF, peças de alumínio, controle | + R$ 535 |
 
 Os servos são mais da metade do custo. É neles que vale pesquisar preço com calma.
 
@@ -36,7 +36,7 @@ Os servos são mais da metade do custo. É neles que vale pesquisar preço com c
 - **Controle (≈ R$ 96):** um controle genérico estilo "Switch Pro" Bluetooth funciona e é o mais barato. Se você já tem
   Xbox ou DualSense, também servem. Dá ainda para controlar pelo PC, pela rede (veja o guia de pareamento do
   [software oficial](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/pair-a-gamepad.md)).
-- **Câmera e sensor ToF (≈ R$ 330 com cabos):** o pato anda sem eles. Dá para comprar depois.
+- **Câmera, alto-falante e sensor ToF (≈ R$ 185 com cabos):** o pato anda sem eles. Dá para comprar depois.
 - **AliExpress Choice:** itens Choice têm frete grátis quando o pedido passa de R$ 99. Junte itens pequenos
   (parafusos, cabos, filamento) no mesmo pedido.
 - **Filamento:** o pato inteiro gasta cerca de 315 g de PLA e 25 g de TPU. Um rolo de 250 g de TPU sobra.
